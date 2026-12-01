@@ -1,13 +1,20 @@
 # Shopper Price Lists
 
+![The price lists of a product: the Skagen sofa at its retail, wholesale and US store prices](art/cover.webp)
+
+<div align="center">
+
+[![Tests](https://github.com/shopperlabs/pricelist/actions/workflows/tests.yml/badge.svg)](https://github.com/shopperlabs/pricelist/actions/workflows/tests.yml)
 ![PHP Version](https://img.shields.io/badge/php-%5E8.3-777BB4?logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?logo=laravel&logoColor=white)
 ![Shopper](https://img.shields.io/badge/shopper-3.x-6366F1)
-![License](https://img.shields.io/badge/license-MIT-blue)
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/shopper/pricelist)](https://packagist.org/packages/shopper/pricelist)
 [![Total Downloads](https://img.shields.io/packagist/dt/shopper/pricelist)](https://packagist.org/packages/shopper/pricelist)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-Price lists for [Shopper](https://laravelshopper.dev): sale and negotiated prices targeted by customer, customer group, channel or zone, with time windows, quantity tiers, percentage adjustments and quantity rules.
+</div>
+
+Price lists for [Shopper](https://shopperphp.com): sale and negotiated prices targeted by customer, customer group, channel or zone, with time windows, quantity tiers, percentage adjustments and quantity rules.
 
 A price list has a type:
 

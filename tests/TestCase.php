@@ -38,7 +38,6 @@ use Shopper\ShopperServiceProvider;
 use Shopper\Sidebar\SidebarServiceProvider;
 use Spatie\MediaLibrary\MediaLibraryServiceProvider;
 use Spatie\Permission\PermissionServiceProvider;
-use TailwindMerge\Laravel\TailwindMergeServiceProvider;
 
 use function Orchestra\Testbench\default_migration_path;
 
@@ -77,7 +76,6 @@ abstract class TestCase extends BaseTestCase
             WidgetsServiceProvider::class,
             FilamentServiceProvider::class,
             PermissionServiceProvider::class,
-            TailwindMergeServiceProvider::class,
             MediaLibraryServiceProvider::class,
             CoreServiceProvider::class,
             ShopperServiceProvider::class,
