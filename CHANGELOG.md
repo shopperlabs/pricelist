@@ -2,6 +2,27 @@
 
 All notable changes to `shopper/pricelist` will be documented in this file.
 
+## v1.0.2 - 2026-12-01
+
+> Built for Shopper 3.0 (RC), PHP 8.3+, Laravel 12.x / 13.x.
+
+### Changed
+
+- `filament/filament` is now required at `^5.12.1` (was `^5.8`). The previous constraint allowed Filament versions covered by 20 security advisories, among them a mounted action authorization bypass, stored XSS and private attachment exposure in the RichEditor, a multi-factor authentication bypass in multi-panel apps, and bundled Livewire requests mixing panel tenancy context.
+- `livewire/livewire` is now required at `^4.4.8` (was `^4.1`). The previous constraint allowed Livewire versions covered by two security advisories: an authorization bypass in `#[Authorize]` and a DOM-based XSS (CVE-2026-81887).
+- `illuminate/*` packages are now required at `^12.71|^13.40` (was `^12.68|^13.27`). This leaves out the Laravel versions affected by CVE-2026-128083 (task output injection in the concurrency process driver) and CVE-2026-102279 (XSS in the debug page).
+- `shopper/framework` is now required at `^3.0.0-rc.9` (was `^3.0.0-rc.3`), the release the add-on is tested against.
+
+Nothing changes in the add-on's own code.
+
+### Upgrading
+
+```bash
+composer update shopper/pricelist shopper/framework filament/filament livewire/livewire laravel/framework -W
+
+```
+Filament 5.12 requires Livewire 4.4.9 or later. Livewire asks to refresh pages already open in the browser after deploying that update: their next Livewire request fails until the page is reloaded.
+
 ## v1.0.1 - 2026-10-20
 
 ### Chores
@@ -24,10 +45,12 @@ Shopper 3 is still a release candidate, so your application needs:
 "prefer-stable": true
 
 
+
 ```
 ```bash
 composer require shopper/pricelist
 php artisan shopper:pricelist:install
+
 
 
 ```
@@ -40,6 +63,7 @@ use Shopper\PriceList\PriceListAddon;
 Shopper::addons([
     new PriceListAddon,
 ]);
+
 
 
 ```
