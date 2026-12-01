@@ -36,7 +36,7 @@
     "illuminate/support": "^12.71|^13.40",
     "laravel/prompts": "^0.3.16",
     "livewire/livewire": "^4.4.8",
-    "shopper/framework": "^3.0.0-rc.4",
+    "shopper/framework": "^3.0.0-rc.9",
     "spatie/laravel-package-tools": "^1.15"
   },
   "require-dev": {
