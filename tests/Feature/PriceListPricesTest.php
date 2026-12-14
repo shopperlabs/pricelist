@@ -25,7 +25,7 @@ beforeEach(function (): void {
     Gate::before(fn (User $user, string $ability): bool => ! in_array($ability, $this->denied, true));
     $this->actingAs(User::factory()->create());
 
-    Setting::query()->create(['key' => 'currencies', 'value' => [currency('USD')->id, currency('XAF')->id]]);
+    Setting::query()->create(['key' => 'currencies', 'value' => [currency('USD')->id, currency('XAF')->id, currency('KWD')->id]]);
 
     $this->list = PriceList::factory()->create();
     $this->product = Product::factory()->create();
@@ -57,6 +57,17 @@ it('stores the amount an administrator types in a cell in the minor unit of its 
     'smallest USD amount' => ['USD', '0.01', 1],
     'largest USD amount' => ['USD', '999999.99', 99_999_999],
     'XAF has no minor unit' => ['XAF', '1250000', 1_250_000],
+    'KWD has three decimals' => ['KWD', '12.345', 12_345],
+]);
+
+it('shows a stored price in the major unit of its currency', function (string $code, int $stored, string $shown): void {
+    listPrice($this->list, $this->product, $stored, currency: $code);
+
+    Livewire::test(PriceListPrices::class, ['priceList' => $this->list])
+        ->assertSet("cells.product-{$this->product->id}.{$code}", $shown);
+})->with([
+    'USD' => ['USD', 1250, '12.50'],
+    'KWD' => ['KWD', 12_345, '12.345'],
 ]);
 
 it('rejects a cell amount the resolver would never apply', function (string $code, string $amount): void {
@@ -70,6 +81,7 @@ it('rejects a cell amount the resolver would never apply', function (string $cod
     'zero' => ['USD', '0'],
     'beyond the column range' => ['USD', '10000000'],
     'fraction of a currency without minor unit' => ['XAF', '0.5'],
+    'more decimals than KWD has' => ['KWD', '1.2345'],
 ]);
 
 it('replaces the base price of a product without touching its higher tiers, the variant sharing its id or another list', function (): void {

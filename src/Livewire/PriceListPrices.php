@@ -811,13 +811,13 @@ class PriceListPrices extends AbstractPageComponent implements HasActions, HasSc
             return null;
         }
 
-        $noDivision = is_no_division_currency($code);
+        $decimals = currency_decimals($code);
 
-        if (! preg_match($noDivision ? '/^\d{1,9}$/' : '/^\d{1,6}(\.\d{0,2})?$/', $value)) {
+        if (! preg_match($decimals === 0 ? '/^\d{1,9}$/' : '/^\d{1,6}(\.\d{0,'.$decimals.'})?$/', $value)) {
             return 0;
         }
 
-        return $noDivision ? (int) $value : (int) round((float) $value * 100);
+        return (int) round(round((float) $value, $decimals) * 10 ** $decimals);
     }
 
     private function format(?int $amount, string $code): string
@@ -826,13 +826,10 @@ class PriceListPrices extends AbstractPageComponent implements HasActions, HasSc
             return '';
         }
 
-        if (is_no_division_currency($code)) {
-            return (string) $amount;
-        }
-
+        $decimals = currency_decimals($code);
         $separator = (new NumberFormatter(app()->getLocale(), NumberFormatter::DECIMAL))->getSymbol(NumberFormatter::DECIMAL_SEPARATOR_SYMBOL);
 
-        return number_format($amount / 100, 2, $separator ?: '.', '');
+        return number_format($amount / 10 ** $decimals, $decimals, $separator ?: '.', '');
     }
 
     /**
