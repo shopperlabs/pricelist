@@ -2,10 +2,33 @@
 
 All notable changes to `shopper/pricelist` will be documented in this file.
 
+## v1.1.0 - 2026-12-15
+
+> Built for Shopper 3.0 (RC), PHP 8.3+, Laravel 12.x / 13.x.
+>
+### Fixed
+
+- `shopper:upgrade:convert-currency-minor-units` now converts price lists: list and compare-at prices, the product price index and the price history are multiplied by 100 for HTG and by 10 for BHD, JOD, KWD, LYD, OMR and TND. Adjusted lists keep every price they computed: their rounding endings are converted, and the new `rounding_steps` column keeps the unit each list rounded to until its adjustment or the rounding of that currency changes.
+- The price grid enters and shows amounts in the minor unit of each currency, so a KWD price of 12.345 is accepted and a stored 12345 no longer shows as 123.45.
+- Rounding endings keep their leading zeros: `"00"` rounds to whole units, where it was saved as `0`.
+- Saving a price list keeps the rounding endings of the currencies its form does not show.
+
+### Changed
+
+- `shopper/framework` is now required at `^3.0.0-rc.14` (was `^3.0.0-rc.9`), and the add-on conflicts with `shopper/upgrade` older than rc.14.
+
+### Upgrading
+
+```bash
+composer update shopper/pricelist shopper/framework shopper/upgrade -W
+php artisan migrate
+```
+The migration adds a nullable `rounding_steps` column to `price_lists`. Stores that sell in HTG or a three-decimal currency install this release before they run the conversion, as the Shopper upgrade guide describes.
+
 ## v1.0.2 - 2026-12-01
 
 > Built for Shopper 3.0 (RC), PHP 8.3+, Laravel 12.x / 13.x.
-
+>
 ### Changed
 
 - `filament/filament` is now required at `^5.12.1` (was `^5.8`). The previous constraint allowed Filament versions covered by 20 security advisories, among them a mounted action authorization bypass, stored XSS and private attachment exposure in the RichEditor, a multi-factor authentication bypass in multi-panel apps, and bundled Livewire requests mixing panel tenancy context.
@@ -33,9 +56,9 @@ Filament 5.12 requires Livewire 4.4.9 or later. Livewire asks to refresh pages a
 
 ## v1.0.0 - 2026-10-05
 
-> [!IMPORTANT]
-First release of Price Lists, a free add-on for Shopper 3. Sale and negotiated prices targeted by customer, customer group, channel or zone, with time windows, quantity tiers, percentage adjustments and quantity rules.
-
+> \[!IMPORTANT\]
+> First release of Price Lists, a free add-on for Shopper 3. Sale and negotiated prices targeted by customer, customer group, channel or zone, with time windows, quantity tiers, percentage adjustments and quantity rules.
+>
 ### Installation
 
 Shopper 3 is still a release candidate, so your application needs:
