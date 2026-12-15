@@ -36,7 +36,7 @@
     "illuminate/support": "^12.71|^13.40",
     "laravel/prompts": "^0.3.16",
     "livewire/livewire": "^4.4.8",
-    "shopper/framework": "^3.0.0-rc.11",
+    "shopper/framework": "^3.0.0-rc.14",
     "spatie/laravel-package-tools": "^1.15"
   },
   "require-dev": {
@@ -48,7 +48,11 @@
     "pestphp/pest": "^4.4",
     "pestphp/pest-plugin-laravel": "^4.1",
     "pestphp/pest-plugin-livewire": "^4.0",
-    "shopper/customer-groups": "^1.0"
+    "shopper/customer-groups": "^1.0",
+    "shopper/upgrade": "^3.0.0-rc.14"
+  },
+  "conflict": {
+    "shopper/upgrade": "<3.0.0-rc.14"
   },
   "suggest": {
     "shopper/customer-groups": "Target price lists at specific customer groups"

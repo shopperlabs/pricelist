@@ -27,6 +27,51 @@ beforeEach(function (): void {
     $this->actingAs(User::factory()->create());
 });
 
+it('keeps the leading zeros of the rounding endings an administrator saves', function (): void {
+    Setting::query()->create(['key' => 'currencies', 'value' => [currency('USD')->id, currency('HTG')->id]]);
+    $list = PriceList::factory()->decrease(1000)->create(['rounding_endings' => ['HTG' => '000']]);
+
+    Livewire::test(PriceListForm::class, ['priceList' => $list])
+        ->fillForm(['rounding_endings.USD' => '00'])
+        ->call('store')
+        ->assertHasNoErrors();
+
+    expect($list->refresh()->rounding_endings)->toBe(['HTG' => '000', 'USD' => '00']);
+});
+
+it('keeps the rounding step of a converted currency until an administrator changes its pricing', function (): void {
+    Setting::query()->create(['key' => 'currencies', 'value' => [currency('USD')->id, currency('HTG')->id]]);
+    $list = PriceList::factory()->decrease(1000)->create(['rounding_endings' => ['USD' => 99, 'HTG' => '9900'], 'rounding_steps' => ['HTG' => 100]]);
+    $save = fn (array $fields) => Livewire::test(PriceListForm::class, ['priceList' => $list->refresh()])
+        ->fillForm($fields)
+        ->call('store')
+        ->assertHasNoErrors();
+
+    $save(['name' => 'Summer']);
+    $save(['rounding_endings.USD' => '98']);
+
+    expect($list->refresh()->rounding_steps)->toBe(['HTG' => 100]);
+
+    $save(['rounding_endings.HTG' => '9800']);
+
+    expect($list->refresh()->rounding_steps)->toBeNull();
+});
+
+it('keeps the rounding of the currencies the form does not show', function (): void {
+    Setting::query()->create(['key' => 'currencies', 'value' => [currency('USD')->id]]);
+    $list = PriceList::factory()->decrease(1000)->create(['rounding_endings' => ['USD' => 99, 'HTG' => '9900'], 'rounding_steps' => ['HTG' => 100]]);
+    Queue::fake([SyncPriceList::class]);
+
+    Livewire::test(PriceListForm::class, ['priceList' => $list->refresh()])
+        ->fillForm(['name' => 'Summer'])
+        ->call('store')
+        ->assertHasNoErrors();
+
+    Queue::assertNotPushed(SyncPriceList::class);
+    expect(collect($list->refresh()->rounding_endings)->sortKeys()->all())->toBe(['HTG' => '9900', 'USD' => 99])
+        ->and($list->rounding_steps)->toBe(['HTG' => 100]);
+});
+
 it('keeps the rules it does not change when an administrator renames a price list', function (): void {
     app(ApplicabilityRuleManager::class)->register(UnavailableRule::class);
     $list = PriceList::factory()->create();
@@ -89,13 +134,14 @@ it('keeps a price list an administrator activates for customer groups out of the
 });
 
 it('resyncs a price list only when an edit changes its pricing or its rules', function (): void {
+    Setting::query()->create(['key' => 'currencies', 'value' => [currency('USD')->id]]);
     [$first, $second] = CustomerGroup::factory()->count(2)->create()->all();
-    $list = PriceList::factory()->create();
+    $list = PriceList::factory()->decrease(1000)->create(['rounding_endings' => ['USD' => 99], 'rounding_steps' => ['USD' => 100]]);
     PriceListRule::factory()->for($list)->create(['rule_key' => CustomerGroupRule::KEY, 'values' => [$first->id]]);
     Queue::fake([SyncPriceList::class]);
 
     Livewire::test(PriceListForm::class, ['priceList' => $list])
-        ->fillForm(['name' => 'Summer'])
+        ->fillForm(['name' => 'Summer', 'rounding_endings.USD' => '99'])
         ->call('store')
         ->assertHasNoErrors();
 
@@ -107,7 +153,15 @@ it('resyncs a price list only when an edit changes its pricing or its rules', fu
         ->assertHasNoErrors();
 
     Queue::assertPushed(SyncPriceList::class, 1);
-    expect($list->rules()->pluck('values', 'rule_key')->all())->toBe([CustomerGroupRule::KEY => [$second->id]]);
+    expect($list->rules()->pluck('values', 'rule_key')->all())->toBe([CustomerGroupRule::KEY => [$second->id]])
+        ->and($list->refresh()->rounding_steps)->toBe(['USD' => 100]);
+
+    Livewire::test(PriceListForm::class, ['priceList' => $list])
+        ->fillForm(['adjustment_value' => 15])
+        ->call('store')
+        ->assertHasNoErrors();
+
+    expect($list->refresh()->rounding_steps)->toBeNull();
 });
 
 it('creates a price list with its customer groups and its adjustment in basis points, then opens it', function (): void {

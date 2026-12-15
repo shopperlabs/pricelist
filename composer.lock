@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b93c7d62bc5ab4ef0496b3b401034d3c",
+    "content-hash": "399d5fd8e2690797e37eb9ffb27d7eca",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -654,16 +654,16 @@
         },
         {
             "name": "codewithdennis/filament-select-tree",
-            "version": "v4.2.4",
+            "version": "v4.2.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CodeWithDennis/filament-select-tree.git",
-                "reference": "ab068a83b587c311c58230ae063d78150c224f5e"
+                "reference": "b682e331f5a63b23a52a0709b7961900d4413a10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CodeWithDennis/filament-select-tree/zipball/ab068a83b587c311c58230ae063d78150c224f5e",
-                "reference": "ab068a83b587c311c58230ae063d78150c224f5e",
+                "url": "https://api.github.com/repos/CodeWithDennis/filament-select-tree/zipball/b682e331f5a63b23a52a0709b7961900d4413a10",
+                "reference": "b682e331f5a63b23a52a0709b7961900d4413a10",
                 "shasum": ""
             },
             "require": {
@@ -721,8 +721,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-15T09:01:58+00:00",
-            "published-time": "2026-10-15T09:02:28+00:00"
+            "time": "2026-12-15T09:00:41+00:00",
+            "published-time": "2026-12-15T09:03:07+00:00"
         },
         {
             "name": "composer/ca-bundle",
@@ -799,16 +799,16 @@
         },
         {
             "name": "composer/class-map-generator",
-            "version": "1.9.0",
+            "version": "1.9.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/class-map-generator.git",
-                "reference": "5fa48e0e1992ea8a786df3ceca80625c9a643b75"
+                "reference": "9369ec81fa9c31e5e971966898dda6007bb58a0a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/class-map-generator/zipball/5fa48e0e1992ea8a786df3ceca80625c9a643b75",
-                "reference": "5fa48e0e1992ea8a786df3ceca80625c9a643b75",
+                "url": "https://api.github.com/repos/composer/class-map-generator/zipball/9369ec81fa9c31e5e971966898dda6007bb58a0a",
+                "reference": "9369ec81fa9c31e5e971966898dda6007bb58a0a",
                 "shasum": ""
             },
             "require": {
@@ -852,7 +852,7 @@
             ],
             "support": {
                 "issues": "https://github.com/composer/class-map-generator/issues",
-                "source": "https://github.com/composer/class-map-generator/tree/1.9.0"
+                "source": "https://github.com/composer/class-map-generator/tree/1.9.1"
             },
             "funding": [
                 {
@@ -864,8 +864,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-03T10:10:19+00:00",
-            "published-time": "2026-11-03T10:12:49+00:00"
+            "time": "2026-12-14T10:38:23+00:00",
+            "published-time": "2026-12-14T10:50:02+00:00"
         },
         {
             "name": "composer/pcre",
@@ -946,16 +946,16 @@
         },
         {
             "name": "composer/semver",
-            "version": "3.6.0",
+            "version": "3.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/semver.git",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf"
+                "reference": "043e838aba4411bd027634927a363aede5cf6c0e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/semver/zipball/d92543b7ede9c4ec6b59853cefb061e39866d2cf",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "url": "https://api.github.com/repos/composer/semver/zipball/043e838aba4411bd027634927a363aede5cf6c0e",
+                "reference": "043e838aba4411bd027634927a363aede5cf6c0e",
                 "shasum": ""
             },
             "require": {
@@ -1007,7 +1007,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/semver/issues",
-                "source": "https://github.com/composer/semver/tree/3.6.0"
+                "source": "https://github.com/composer/semver/tree/3.6.1"
             },
             "funding": [
                 {
@@ -1019,8 +1019,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-29T09:13:34+00:00",
-            "published-time": "2026-10-29T09:14:11+00:00"
+            "time": "2026-12-14T15:35:00+00:00",
+            "published-time": "2026-12-14T15:37:02+00:00"
         },
         {
             "name": "danharrin/date-format-converter",
@@ -4763,16 +4763,16 @@
         },
         {
             "name": "livewire/livewire",
-            "version": "v4.4.12",
+            "version": "v4.4.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/livewire/livewire.git",
-                "reference": "95088069cfd8f648769c4b326395a38b893bf5b0"
+                "reference": "d51410aeccd61d16cf00ec584ca474ceb87195a9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/livewire/livewire/zipball/95088069cfd8f648769c4b326395a38b893bf5b0",
-                "reference": "95088069cfd8f648769c4b326395a38b893bf5b0",
+                "url": "https://api.github.com/repos/livewire/livewire/zipball/d51410aeccd61d16cf00ec584ca474ceb87195a9",
+                "reference": "d51410aeccd61d16cf00ec584ca474ceb87195a9",
                 "shasum": ""
             },
             "require": {
@@ -4827,7 +4827,7 @@
             "description": "A front-end framework for Laravel.",
             "support": {
                 "issues": "https://github.com/livewire/livewire/issues",
-                "source": "https://github.com/livewire/livewire/tree/v4.4.12"
+                "source": "https://github.com/livewire/livewire/tree/v4.4.13"
             },
             "funding": [
                 {
@@ -4835,8 +4835,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-07T16:18:20+00:00",
-            "published-time": "2026-12-07T18:49:01+00:00"
+            "time": "2026-12-14T16:10:01+00:00",
+            "published-time": "2026-12-14T16:12:11+00:00"
         },
         {
             "name": "maennchen/zipstream-php",
@@ -7234,16 +7234,16 @@
         },
         {
             "name": "shopper/cart",
-            "version": "v3.0.0-rc.11",
+            "version": "v3.0.0-rc.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shopperlabs/cart.git",
-                "reference": "c3b5ab7d2e0323a07d0065695cf6ce8ef54925c9"
+                "reference": "394cdc15e9f6ec44715798e308e9c76002d61581"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/shopperlabs/cart/zipball/c3b5ab7d2e0323a07d0065695cf6ce8ef54925c9",
-                "reference": "c3b5ab7d2e0323a07d0065695cf6ce8ef54925c9",
+                "url": "https://api.github.com/repos/shopperlabs/cart/zipball/394cdc15e9f6ec44715798e308e9c76002d61581",
+                "reference": "394cdc15e9f6ec44715798e308e9c76002d61581",
                 "shasum": ""
             },
             "require": {
@@ -7279,23 +7279,23 @@
             "description": "Shopper cart management with pipeline-based calculation",
             "support": {
                 "issues": "https://github.com/shopperlabs/cart/issues",
-                "source": "https://github.com/shopperlabs/cart/tree/v3.0.0-rc.11"
+                "source": "https://github.com/shopperlabs/cart/tree/v3.0.0-rc.14"
             },
-            "time": "2026-12-14T05:14:47+00:00",
-            "published-time": "2026-12-14T05:14:52+00:00"
+            "time": "2026-12-15T10:25:34+00:00",
+            "published-time": "2026-12-15T10:25:40+00:00"
         },
         {
             "name": "shopper/core",
-            "version": "v3.0.0-rc.11",
+            "version": "v3.0.0-rc.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shopperlabs/core.git",
-                "reference": "d2c88cb45e5e34e1c275952d44e6e0d6abaeaeb3"
+                "reference": "b1459fedf669703ce0364829e9106daaaf3e0b69"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/shopperlabs/core/zipball/d2c88cb45e5e34e1c275952d44e6e0d6abaeaeb3",
-                "reference": "d2c88cb45e5e34e1c275952d44e6e0d6abaeaeb3",
+                "url": "https://api.github.com/repos/shopperlabs/core/zipball/b1459fedf669703ce0364829e9106daaaf3e0b69",
+                "reference": "b1459fedf669703ce0364829e9106daaaf3e0b69",
                 "shasum": ""
             },
             "require": {
@@ -7344,23 +7344,23 @@
             ],
             "description": "Shopper e-commerce core functionality",
             "support": {
-                "source": "https://github.com/shopperlabs/core/tree/v3.0.0-rc.11"
+                "source": "https://github.com/shopperlabs/core/tree/v3.0.0-rc.14"
             },
-            "time": "2026-12-14T05:15:06+00:00",
-            "published-time": "2026-12-14T05:15:11+00:00"
+            "time": "2026-12-15T10:25:42+00:00",
+            "published-time": "2026-12-15T10:25:47+00:00"
         },
         {
             "name": "shopper/framework",
-            "version": "v3.0.0-rc.11",
+            "version": "v3.0.0-rc.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shopperlabs/admin.git",
-                "reference": "8f238f5df1be5885d63277c87a1ed2bd773676bb"
+                "reference": "38f7b6757f8b472373cfa3057f892554754f866f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/shopperlabs/admin/zipball/8f238f5df1be5885d63277c87a1ed2bd773676bb",
-                "reference": "8f238f5df1be5885d63277c87a1ed2bd773676bb",
+                "url": "https://api.github.com/repos/shopperlabs/admin/zipball/38f7b6757f8b472373cfa3057f892554754f866f",
+                "reference": "38f7b6757f8b472373cfa3057f892554754f866f",
                 "shasum": ""
             },
             "require": {
@@ -7454,12 +7454,12 @@
                 "issues": "https://github.com/shopperlabs/framework/issues",
                 "source": "https://github.com/shopperlabs/framework"
             },
-            "time": "2026-12-14T05:14:43+00:00",
-            "published-time": "2026-12-14T05:14:48+00:00"
+            "time": "2026-12-15T10:25:53+00:00",
+            "published-time": "2026-12-15T10:25:58+00:00"
         },
         {
             "name": "shopper/payment",
-            "version": "v3.0.0-rc.11",
+            "version": "v3.0.0-rc.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shopperlabs/payment.git",
@@ -7503,14 +7503,14 @@
             "description": "Shopper payment providers integration",
             "support": {
                 "issues": "https://github.com/shopperlabs/payment/issues",
-                "source": "https://github.com/shopperlabs/payment/tree/v3.0.0-rc.11"
+                "source": "https://github.com/shopperlabs/payment/tree/v3.0.0-rc.14"
             },
             "time": "2026-12-14T05:14:52+00:00",
-            "published-time": "2026-12-14T05:14:57+00:00"
+            "published-time": "2026-12-15T10:25:38+00:00"
         },
         {
             "name": "shopper/shipping",
-            "version": "v3.0.0-rc.11",
+            "version": "v3.0.0-rc.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shopperlabs/shipping.git",
@@ -7555,14 +7555,14 @@
             "description": "Shopper shipping providers integration",
             "support": {
                 "issues": "https://github.com/shopperlabs/shipping/issues",
-                "source": "https://github.com/shopperlabs/shipping/tree/v3.0.0-rc.11"
+                "source": "https://github.com/shopperlabs/shipping/tree/v3.0.0-rc.14"
             },
             "time": "2026-12-14T05:14:48+00:00",
-            "published-time": "2026-12-14T05:14:52+00:00"
+            "published-time": "2026-12-15T10:25:40+00:00"
         },
         {
             "name": "shopper/sidebar",
-            "version": "v3.0.0-rc.11",
+            "version": "v3.0.0-rc.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shopperlabs/sidebar.git",
@@ -7621,10 +7621,10 @@
             ],
             "support": {
                 "issues": "https://github.com/shopperlabs/sidebar/issues",
-                "source": "https://github.com/shopperlabs/sidebar/tree/v3.0.0-rc.11"
+                "source": "https://github.com/shopperlabs/sidebar/tree/v3.0.0-rc.14"
             },
             "time": "2026-12-09T10:26:16+00:00",
-            "published-time": "2026-12-14T05:15:09+00:00"
+            "published-time": "2026-12-15T10:25:47+00:00"
         },
         {
             "name": "spatie/image",
@@ -14727,11 +14727,11 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.3.7",
+            "version": "2.4.0",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
-                "reference": "90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
                 "shasum": ""
             },
             "require": {
@@ -14787,8 +14787,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T10:31:11+00:00",
-            "published-time": "2026-11-19T10:31:27+00:00"
+            "time": "2026-12-04T09:27:29+00:00",
+            "published-time": "2026-12-04T09:28:08+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -15322,6 +15322,66 @@
             },
             "time": "2026-06-29T15:41:09+00:00",
             "published-time": "2026-06-29T15:41:53+00:00"
+        },
+        {
+            "name": "rector/rector",
+            "version": "2.9.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rectorphp/rector.git",
+                "reference": "ae2faa542579ec7945a22272b4c6d17104bcb3da"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/ae2faa542579ec7945a22272b4c6d17104bcb3da",
+                "reference": "ae2faa542579ec7945a22272b4c6d17104bcb3da",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.4|^8.0",
+                "phpstan/phpstan": "^2.4"
+            },
+            "conflict": {
+                "driftingly/rector-laravel": "*",
+                "rector/rector-doctrine": "*",
+                "rector/rector-downgrade-php": "*",
+                "rector/rector-pest": "*",
+                "rector/rector-phpunit": "*",
+                "rector/rector-symfony": "*"
+            },
+            "bin": [
+                "bin/rector"
+            ],
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Instant Upgrade and Automated Refactoring of any PHP code",
+            "homepage": "https://getrector.com/",
+            "keywords": [
+                "automation",
+                "dev",
+                "migration",
+                "refactoring"
+            ],
+            "support": {
+                "issues": "https://github.com/rectorphp/rector/issues",
+                "source": "https://github.com/rectorphp/rector/tree/2.9.5"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/tomasvotruba",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-13T21:12:58+00:00",
+            "published-time": "2026-12-13T21:13:04+00:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -16344,6 +16404,63 @@
             },
             "time": "2026-12-01T10:29:17+00:00",
             "published-time": "2026-12-01T10:39:01+00:00"
+        },
+        {
+            "name": "shopper/upgrade",
+            "version": "v3.0.0-rc.14",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/shopperlabs/upgrade.git",
+                "reference": "b522750dee45b95df4f8465826eab54d3d663120"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/shopperlabs/upgrade/zipball/b522750dee45b95df4f8465826eab54d3d663120",
+                "reference": "b522750dee45b95df4f8465826eab54d3d663120",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/console": "^12.71|^13.40",
+                "illuminate/database": "^12.71|^13.40",
+                "illuminate/support": "^12.71|^13.40",
+                "laravel/prompts": "^0.3.16",
+                "php": "^8.3",
+                "rector/rector": "^2.4",
+                "spatie/laravel-package-tools": "^1.9",
+                "spatie/laravel-permission": "^7.0",
+                "symfony/process": "^7.4.5|^8.0.5"
+            },
+            "conflict": {
+                "shopper/pos": "<=1.0.0",
+                "shopper/pricelist": "<=1.0.2"
+            },
+            "suggest": {
+                "shopper/core": "Required by the upgrade commands, which read and fix the Shopper core tables."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Shopper\\Upgrade\\UpgradeServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Shopper\\Upgrade\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Upgrade assistant for Shopper, temporary package for version migrations",
+            "support": {
+                "issues": "https://github.com/shopperlabs/upgrade/issues",
+                "source": "https://github.com/shopperlabs/upgrade/tree/v3.0.0-rc.14"
+            },
+            "time": "2026-12-15T10:25:38+00:00",
+            "published-time": "2026-12-15T10:25:43+00:00"
         },
         {
             "name": "staabm/side-effects-detector",

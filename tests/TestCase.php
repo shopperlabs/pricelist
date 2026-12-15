@@ -36,6 +36,7 @@ use Shopper\PriceList\PriceListServiceProvider;
 use Shopper\PriceList\Tests\Stubs\User;
 use Shopper\ShopperServiceProvider;
 use Shopper\Sidebar\SidebarServiceProvider;
+use Shopper\Upgrade\UpgradeServiceProvider;
 use Spatie\MediaLibrary\MediaLibraryServiceProvider;
 use Spatie\Permission\PermissionServiceProvider;
 
@@ -84,6 +85,7 @@ abstract class TestCase extends BaseTestCase
             PaymentServiceProvider::class,
             CustomerGroupsServiceProvider::class,
             PriceListServiceProvider::class,
+            UpgradeServiceProvider::class,
         ];
     }
 

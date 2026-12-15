@@ -96,7 +96,7 @@ The tier scope decides which quantity a tier reads:
 
 An adjustment is stored in basis points: `1250` is 12.5%. A decrease goes up to 99.99%, an increase up to 100%. The result is rounded half up to the minor unit and never drops below 1.
 
-Rounding sets the ending of adjusted prices, in minor units, per currency. With `{"USD": 99}`, $20.00 minus 10% gives $18.00, rounded down to $17.99. Rounding never raises a price. When it would remove more than the adjustment itself, or drop below 1, the unrounded amount stays. Rounding applies to adjusted prices only, never to fixed ones.
+Rounding sets the ending of adjusted prices, in minor units, per currency. With `{"USD": 99}`, $20.00 minus 10% gives $18.00, rounded down to $17.99. An ending that starts with zeros is a string: `{"USD": "00"}` rounds down to whole dollars, while `0` rounds to tens of cents. Lists that `shopper:upgrade:convert-currency-minor-units` converts keep computing HTG and three-decimal currency prices in the former unit, so every price stays the same, until their adjustment or rounding changes. Rounding never raises a price. When it would remove more than the adjustment itself, or drop below 1, the unrounded amount stays. Rounding applies to adjusted prices only, never to fixed ones.
 
 ### Compare-at prices
 
