@@ -35,7 +35,8 @@ use Shopper\PriceList\Enum\TierScope;
  * @property-read ?int $adjustment_value
  * @property-read ?CompareAtMode $compare_at_mode
  * @property-read TierScope $tier_scope
- * @property-read ?array<string, int> $rounding_endings
+ * @property-read ?array<string, int|string> $rounding_endings
+ * @property-read ?array<string, int> $rounding_steps
  * @property-read ?array<string, mixed> $metadata
  * @property-read PriceListState $state
  * @property-read CarbonInterface $created_at
@@ -100,6 +101,13 @@ class PriceList extends Model
             && $this->adjustment_value <= $this->adjustment_type->maximum();
     }
 
+    public static function roundingDigits(mixed $ending): ?string
+    {
+        $digits = is_int($ending) || is_string($ending) ? (string) $ending : '';
+
+        return ctype_digit($digits) ? $digits : null;
+    }
+
     public function adjust(int $amount, string $currencyCode): int
     {
         if ($amount < 1) {
@@ -108,15 +116,17 @@ class PriceList extends Model
 
         $increase = $this->adjustment_type === AdjustmentType::Increase;
         $factor = $increase ? 10000 + $this->adjustment_value : 10000 - $this->adjustment_value;
-        $adjusted = max(1, intdiv($amount * $factor + 5000, 10000));
-        $ending = $this->rounding_endings[$currencyCode] ?? null;
+        $step = $this->rounding_steps[$currencyCode] ?? 1;
+        $step = $amount % $step === 0 ? $step : 1;
+        $adjusted = max($step, intdiv($amount * $factor + 5000 * $step, 10000 * $step) * $step);
+        $digits = self::roundingDigits($this->rounding_endings[$currencyCode] ?? null);
 
-        if (! is_int($ending) || $ending < 0) {
+        if ($digits === null) {
             return $adjusted;
         }
 
-        $unit = 10 ** mb_strlen((string) $ending);
-        $rounded = intdiv($adjusted, $unit) * $unit + $ending;
+        $unit = 10 ** mb_strlen($digits);
+        $rounded = intdiv($adjusted, $unit) * $unit + (int) $digits;
 
         if ($rounded > $adjusted) {
             $rounded -= $unit;
@@ -176,6 +186,7 @@ class PriceList extends Model
             'compare_at_mode' => CompareAtMode::class,
             'tier_scope' => TierScope::class,
             'rounding_endings' => 'array',
+            'rounding_steps' => 'array',
             'metadata' => 'array',
         ];
     }

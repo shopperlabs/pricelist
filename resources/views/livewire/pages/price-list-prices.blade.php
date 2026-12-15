@@ -58,7 +58,7 @@
                     {{ $adjustment ?? '-' }}
                     @if ($adjustment && filled($priceList->rounding_endings))
                         <span class="block text-xs">
-                            {{ collect($priceList->rounding_endings)->map(fn (int $ending, string $code): string => $code.' '.$ending)->implode(', ') }}
+                            {{ collect($priceList->rounding_endings)->map(fn (int|string $ending, string $code): string => $code.' '.$ending)->implode(', ') }}
                         </span>
                     @endif
                 </x-shopper::description-list.item>

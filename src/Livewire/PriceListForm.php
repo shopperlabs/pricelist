@@ -22,6 +22,7 @@ use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\GridDirection;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\HtmlString;
@@ -132,7 +133,14 @@ class PriceListForm extends SlideOverComponent implements HasActions, HasSchemas
         $compareAt = CompareAtMode::from($data['compare_at_mode']);
         $wasCreated = ! $this->priceList->exists;
 
-        DB::transaction(function () use ($data, $type, $adjustment, $compareAt): void {
+        $value = $adjustment === null ? null : (int) round((float) $data['adjustment_value'] * 100);
+        $endings = $adjustment === null ? null : $this->roundingEndings(array_replace(
+            $this->priceList->rounding_endings ?? [],
+            array_fill_keys($this->roundingCurrencies()->all(), null),
+            $data['rounding_endings'] ?? [],
+        ));
+
+        DB::transaction(function () use ($data, $type, $adjustment, $compareAt, $value, $endings): void {
             $this->priceList->fill([
                 'name' => $data['name'],
                 'description' => $data['description'],
@@ -142,8 +150,9 @@ class PriceListForm extends SlideOverComponent implements HasActions, HasSchemas
                 'ends_at' => $data['ends_at'],
                 'priority' => (int) $data['priority'],
                 'adjustment_type' => $adjustment,
-                'adjustment_value' => $adjustment === null ? null : (int) round((float) $data['adjustment_value'] * 100),
-                'rounding_endings' => $adjustment === null ? null : $this->roundingEndings($data['rounding_endings'] ?? []),
+                'adjustment_value' => $value,
+                'rounding_endings' => $endings,
+                'rounding_steps' => $this->keptRoundingSteps($adjustment, $value, $endings ?? []),
                 'compare_at_mode' => $compareAt === $type->compareAtMode() ? null : $compareAt,
                 'tier_scope' => TierScope::from($data['tier_scope']),
             ])->save();
@@ -312,18 +321,25 @@ class PriceListForm extends SlideOverComponent implements HasActions, HasSchemas
      */
     private function roundingFields(): array
     {
-        return Currency::query()
-            ->whereIn('id', shopper_setting('currencies') ?? [])
-            ->orderBy('code')
-            ->pluck('code')
+        return $this->roundingCurrencies()
             ->map(fn (string $code): Component => TextInput::make("rounding_endings.{$code}")
                 ->label(__('shopper-pricelist::messages.rounding_ending', ['currency' => $code]))
-                ->integer()
-                ->minValue(0)
-                ->maxValue(9999)
+                ->inputMode('numeric')
+                ->rule('digits_between:1,6')
                 ->live(onBlur: true)
                 ->helperText(fn (Get $get): ?string => $this->roundingExample($get, $code)))
             ->all();
+    }
+
+    /**
+     * @return Collection<int, string>
+     */
+    private function roundingCurrencies(): Collection
+    {
+        return Currency::query()
+            ->whereIn('id', shopper_setting('currencies') ?? [])
+            ->orderBy('code')
+            ->pluck('code');
     }
 
     private function roundingExample(Get $get, string $code): ?string
@@ -332,14 +348,15 @@ class PriceListForm extends SlideOverComponent implements HasActions, HasSchemas
         $value = (int) round((float) $get('adjustment_value') * 100);
         $ending = $get("rounding_endings.{$code}");
 
-        if ($adjustment === null || $value < 1 || $value > $adjustment->maximum() || ! is_numeric($ending)) {
+        if ($adjustment === null || $value < 1 || $value > $adjustment->maximum() || PriceList::roundingDigits($ending) === null) {
             return null;
         }
 
         $list = new PriceList([
             'adjustment_type' => $adjustment,
             'adjustment_value' => $value,
-            'rounding_endings' => [$code => (int) $ending],
+            'rounding_endings' => [$code => (string) $ending],
+            'rounding_steps' => $this->keptRoundingSteps($adjustment, $value, [$code => $ending]),
         ]);
 
         return __('shopper-pricelist::messages.rounding_example', [
@@ -352,11 +369,30 @@ class PriceListForm extends SlideOverComponent implements HasActions, HasSchemas
      * @param  array<string, mixed>  $endings
      * @return array<string, int>|null
      */
+    private function keptRoundingSteps(?AdjustmentType $adjustment, ?int $value, array $endings): ?array
+    {
+        if ($adjustment !== $this->priceList->adjustment_type || $value !== $this->priceList->adjustment_value) {
+            return null;
+        }
+
+        $steps = collect($this->priceList->rounding_steps ?? [])
+            ->filter(fn (int $step, string $code): bool => PriceList::roundingDigits($this->priceList->rounding_endings[$code] ?? null) === PriceList::roundingDigits($endings[$code] ?? null))
+            ->all();
+
+        return $steps === [] ? null : $steps;
+    }
+
+    /**
+     * @param  array<string, mixed>  $endings
+     * @return array<string, int|string>|null
+     */
     private function roundingEndings(array $endings): ?array
     {
         $endings = collect($endings)
-            ->filter(fn (mixed $ending): bool => is_numeric($ending))
-            ->map(fn (mixed $ending): int => (int) $ending)
+            ->filter(fn (mixed $ending): bool => PriceList::roundingDigits($ending) !== null)
+            ->map(fn (int|string $ending, string $code): int|string => PriceList::roundingDigits($ending) === PriceList::roundingDigits($this->priceList->rounding_endings[$code] ?? null)
+                ? $this->priceList->rounding_endings[$code]
+                : $ending)
             ->all();
 
         return $endings === [] ? null : $endings;

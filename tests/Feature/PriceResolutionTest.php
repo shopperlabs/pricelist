@@ -404,6 +404,22 @@ it('rounds an adjusted price to the ending set for its currency only', function 
         ->and(priceOf($this->product, ['currencyCode' => 'XAF'])->amount)->toBe(11900);
 });
 
+it('prices a base amount its rounding step cannot divide at the precision of its currency', function (): void {
+    $edited = withCatalogPrice(Product::factory()->create(), 1090, 'HTG');
+    $converted = withCatalogPrice(Product::factory()->create(), 133200, 'HTG');
+    PriceList::factory()->decrease(100)->create(['rounding_steps' => ['HTG' => 100]]);
+
+    expect(priceOf($edited, ['currencyCode' => 'HTG'])->amount)->toBe(1079)
+        ->and(priceOf($converted, ['currencyCode' => 'HTG'])->amount)->toBe(131900);
+});
+
+it('keeps the leading zeros of a rounding ending', function (): void {
+    $product = withCatalogPrice(Product::factory()->create(), 1371);
+    PriceList::factory()->decrease(1000)->create(['rounding_endings' => ['USD' => '00']]);
+
+    expect(priceOf($product)->amount)->toBe(1200);
+});
+
 it('keeps the unrounded amount when rounding would take more than the adjustment itself', function (): void {
     $cheap = withCatalogPrice(Product::factory()->create(), 50);
     $small = withCatalogPrice(Product::factory()->create(), 220);

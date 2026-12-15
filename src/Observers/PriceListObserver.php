@@ -22,6 +22,7 @@ final class PriceListObserver
         'adjustment_type',
         'adjustment_value',
         'rounding_endings',
+        'rounding_steps',
     ];
 
     public function created(PriceList $priceList): void
