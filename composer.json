@@ -78,6 +78,16 @@
     "sort-packages": true,
     "allow-plugins": {
       "pestphp/pest-plugin": true
+    },
+    "policy": {
+      "advisories": {
+        "ignore-id": {
+          "GHSA-84qc-g7hh-cwgg": {
+            "reason": "OpenSpout 4.x has no fix and Filament still requires ^4.23 (filamentphp/filament#21526). The advisory covers the ODS and XLSX readers; Filament only uses the XLSX writer. Remove once Filament allows OpenSpout 5.16.1.",
+            "on-audit": false
+          }
+        }
+      }
     }
   },
   "extra": {
