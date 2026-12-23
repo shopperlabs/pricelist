@@ -23,7 +23,7 @@ jobs:
           coverage: none
 
       - name: Install dependencies
-        run: composer update --prefer-stable --prefer-dist --no-interaction
+        run: composer install --no-interaction
 
       - name: Run PHPStan
         run: composer test:types
@@ -41,7 +41,7 @@ jobs:
           coverage: none
 
       - name: Install dependencies
-        run: composer update --prefer-stable --prefer-dist --no-interaction
+        run: composer install --no-interaction
 
       - name: Run Laravel Pint
         run: composer test:lint
