@@ -2,6 +2,27 @@
 
 All notable changes to `shopper/pricelist` will be documented in this file.
 
+## v1.1.1 - 2026-12-24
+
+> Built for Shopper 3.0 (RC), PHP 8.3+, Laravel 12.x / 13.x.
+>
+### Changed
+
+- `shopper/framework` is now required at `^3.0.0-rc.15` (was `^3.0.0-rc.14`), the release the add-on is tested against.
+- `livewire/livewire` is now required at `^4.4.9` (was `^4.4.8`). The previous constraint allowed Livewire 4.4.8, covered by GHSA-vw9g-2c4c-g767 (a changed Host header can bypass Livewire persistent middleware). Shopper 3.0.0-rc.15 already installs 4.4.9 or later through Filament 5.12.
+- `laravel/pint` is now required at `^1.32.2` (was `^1.29`). The previous constraint allowed Pint versions covered by GHSA-x3fj-vxgr-g763 (arbitrary file write outside the project). Pint is a development dependency of the add-on: it is not installed in your application.
+
+Nothing changes in the add-on's own code.
+
+### Upgrading
+
+```bash
+composer update "shopper/*"
+```
+This release requires Shopper 3.0.0-rc.15, so every `shopper/*` package moves together. Leave out `-W`: Filament still requires OpenSpout 4.x, every version of which is covered by GHSA-84qc-g7hh-cwgg, and Composer 2.9 or later refuses them once `-W` lets it update `openspout/openspout`. Without `-W` the locked OpenSpout stays. The advisory covers the OpenSpout readers; Filament only uses its XLSX writer.
+
+If the add-on stays on its previous version, `composer why-not shopper/pricelist 1.1.1` names the locked package that holds it back: add that package to the update command.
+
 ## v1.1.0 - 2026-12-15
 
 > Built for Shopper 3.0 (RC), PHP 8.3+, Laravel 12.x / 13.x.
