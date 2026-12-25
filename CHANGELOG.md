@@ -2,6 +2,27 @@
 
 All notable changes to `shopper/pricelist` will be documented in this file.
 
+## v1.1.2 - 2026-12-25
+
+> Built for Shopper 3.0 (RC), PHP 8.3+, Laravel 12.x / 13.x.
+>
+### Changed
+
+- The `illuminate/*` packages are now required at `^12.77|^13.46` (was `^12.71|^13.40`). The previous constraint allowed Laravel releases covered by advisories published between 2026-10-20 and 2026-12-09, the last of them GHSA-4829-mfp9-g3rr. Laravel 12.77.0 and 13.46.0 are the first releases without a known advisory, and the next Shopper release requires the same versions.
+
+Nothing changes in the add-on's own code.
+
+### Upgrading
+
+```bash
+composer update "shopper/*" -W
+```
+`-W` lets Composer move `laravel/framework` to 12.77 or 13.46: without it, Composer keeps the locked Laravel and stays on pricelist 1.1.1 without an error.
+
+The previous release notes left `-W` out because every OpenSpout 4.x release was covered by GHSA-84qc-g7hh-cwgg. OpenSpout 4.33.1 fixes it inside Filament's constraint, so `-W` now moves OpenSpout to a patched version. It also brings `kirschbaum-development/eloquent-power-joins` 4.4.1, required by Filament, which fixes an SQL injection (PKSA-tkkk-wfhx-zrgy), and `spomky-labs/pki-framework` 1.6.5 or later, used by Laravel Passkeys (PKSA-5fcg-ymjr-sx1z).
+
+If the add-on stays on its previous version, `composer why-not shopper/pricelist 1.1.2` names the locked package that holds it back: add that package to the update command.
+
 ## v1.1.1 - 2026-12-24
 
 > Built for Shopper 3.0 (RC), PHP 8.3+, Laravel 12.x / 13.x.
